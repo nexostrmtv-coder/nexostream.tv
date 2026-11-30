@@ -33,19 +33,19 @@
 <style>
 :root{color-scheme:dark;--bg:#03050f;--panel:#0a0e20;--text:#e8e8f0;--muted:#c8cfe0;--gold:#e8c84a;--blue:#4dc9ff;--line:#2a3150}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:18px/1.65 Arial,sans-serif}header,main,footer{max-width:940px;margin:auto;padding:24px}header{border-bottom:1px solid #24283d}a{color:var(--blue)}a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}.brand{color:var(--gold);font-weight:700;letter-spacing:.12em;text-decoration:none}.breadcrumb{font-size:.9rem;color:var(--muted);margin:0 0 18px}.breadcrumb a{color:var(--muted)}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;margin-bottom:6px}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.08;margin:.2em 0}h2{line-height:1.2;margin:0 0 14px;font-size:clamp(1.4rem,3vw,2rem)}h3{line-height:1.25;margin:0 0 8px;font-size:1.1rem}p{max-width:75ch}.facts{color:var(--muted);margin:0 0 14px;font-size:.95rem}.hero{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;align-items:start;margin:24px 0 34px}.poster{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:8px;box-shadow:0 12px 32px #0008}.hero-copy p{margin:12px 0}.panel{border:1px solid var(--line);border-radius:12px;padding:22px;margin:24px 0;background:var(--panel)}.tag-list{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}.tag-list li{border:1px solid #303959;border-radius:999px;padding:5px 11px;font-size:.92rem;line-height:1.4}.connections{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.connection{border:1px solid var(--line);border-radius:10px;padding:16px;background:#070b19}.connection p{margin:0;color:var(--muted);font-size:.96rem}.connection h3 a{text-decoration:none}.connection h3 a:hover{text-decoration:underline;text-decoration-color:var(--gold)}
-.nexo-map{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:112px 148px 112px;gap:12px;align-items:stretch;margin:22px 0 18px;isolation:isolate}
+.nexo-map{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:88px 116px 88px;gap:12px;align-items:stretch;margin:22px 0 18px;isolation:isolate}
 .nexo-map__lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
-.nexo-map__lines path{fill:none;stroke:#7185b7;stroke-width:3;stroke-linecap:round;stroke-dasharray:5 7;opacity:.95;filter:drop-shadow(0 0 4px #4dc9ff55);marker-start:url(#nexo-arrow-start);marker-end:url(#nexo-arrow-end)}
-.nexo-node{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:5px;min-width:0;padding:14px;border:1px solid #354264;border-radius:12px;background:linear-gradient(145deg,#111a32,#0a1022);color:var(--text);text-decoration:none;box-shadow:0 8px 24px #0005;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.nexo-map__lines path{fill:none;stroke:#8da7e8;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:6 6;opacity:1;filter:drop-shadow(0 0 5px #4dc9ff66);marker-end:url(#nexo-arrow-end)}
+.nexo-node{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:5px;min-width:0;padding:10px 12px;border:1px solid #405078;border-radius:14px;background:radial-gradient(ellipse at 50% 0%,#263653 0%,transparent 72%),linear-gradient(145deg,#111a32,#090e1e);color:var(--text);text-decoration:none;box-shadow:0 7px 20px #0006,inset 0 1px #ffffff12;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
 .nexo-node:hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 10px 28px #0008,0 0 18px #4dc9ff18}
-.nexo-node strong{font-size:1.05rem;line-height:1.2}
-.nexo-node span{font-size:.88rem;color:var(--muted);line-height:1.35}
-.nexo-node--main{grid-column:2;grid-row:2;border-color:var(--gold);background:linear-gradient(145deg,#29233a,#10182d);box-shadow:0 0 28px #e8c84a20}
+.nexo-node:before{content:"CONEXIÓN";font-size:.58rem;line-height:1;letter-spacing:.16em;font-weight:700;color:#9eb4e5;opacity:.85}.nexo-node strong{font-size:1rem;line-height:1.2}
+.nexo-node span{font-size:.78rem;color:var(--muted);line-height:1.3;padding:3px 9px;border-radius:999px;background:#ffffff0a;border:1px solid #ffffff0d}
+.nexo-node--main{grid-column:2;grid-row:2;border-color:var(--gold);background:radial-gradient(ellipse at 50% 0%,#51402a 0%,transparent 75%),linear-gradient(145deg,#29233a,#10182d);box-shadow:0 0 28px #e8c84a25,inset 0 1px #fff2}
 .nexo-node--alien{grid-column:1;grid-row:1}
 .nexo-node--matrix{grid-column:3;grid-row:1}
 .nexo-node--interstellar{grid-column:2;grid-row:3}
-.nexo-node--main strong{color:var(--gold);font-size:1.16rem}
-.nexo-node--alien,.nexo-node--matrix,.nexo-node--interstellar{border-color:#405078}
+.nexo-node--main:before{content:"OBRA DE ORIGEN";color:var(--gold);opacity:1}.nexo-node--main strong{color:var(--gold);font-size:1.12rem}
+.nexo-node--alien,.nexo-node--matrix,.nexo-node--interstellar{border-color:#405078}.nexo-node--alien:before{content:"01 · CONEXIÓN"}.nexo-node--matrix:before{content:"02 · CONEXIÓN"}.nexo-node--interstellar:before{content:"03 · CONEXIÓN"}
 .nexo-node--alien span,.nexo-node--matrix span,.nexo-node--interstellar span{color:#d2dcf2}
 .nexo-explanations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .nexo-explanation{border-top:2px solid #354264;padding:12px 4px 0}
@@ -69,14 +69,14 @@
 <h2>El mapa de conexiones</h2>
 <p>Blade Runner funciona como punto de partida para explorar tres preguntas sobre la identidad, la conciencia y el futuro de la humanidad.</p>
 <div class="nexo-map" role="group" aria-label="Mapa de conexiones temáticas de Blade Runner">
-<svg class="nexo-map__lines" viewBox="0 0 900 400" preserveAspectRatio="none" aria-hidden="true">
+<svg class="nexo-map__lines" viewBox="0 0 900 316" preserveAspectRatio="none" aria-hidden="true">
 <defs>
 <marker id="nexo-arrow-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4dc9ff"></path></marker>
-<marker id="nexo-arrow-start" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M10 0 L0 5 L10 10 z" fill="#e8c84a"></path></marker>
+
 </defs>
-<path d="M450 200 C340 155 245 100 145 56"></path>
-<path d="M450 200 C560 155 655 100 755 56"></path>
-<path d="M450 200 L450 350"></path>
+<path d="M450 158 C340 125 245 82 145 44"></path>
+<path d="M450 158 C560 125 655 82 755 44"></path>
+<path d="M450 158 L450 272"></path>
 </svg>
 <div class="nexo-node nexo-node--main" aria-current="page"><strong>Blade Runner</strong><span>Humanidad e inteligencia artificial</span></div>
 <a class="nexo-node nexo-node--alien" href="/peliculas/alien/"><strong>Alien</strong><span>Creación y criatura</span></a>
