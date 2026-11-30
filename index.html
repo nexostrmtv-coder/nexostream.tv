@@ -229,9 +229,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   .sec{font-size:.5rem;letter-spacing:.22em;color:rgba(255,255,255,.45);margin:16px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--border2);}
 
   /* Individual editorial pages */
-  .detail-page-link{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 14px;padding:11px 13px;border:1px solid rgba(232,200,74,.38);border-radius:3px;background:linear-gradient(110deg,rgba(232,200,74,.13),rgba(232,200,74,.04));color:var(--accent);font-family:"Space Mono";font-size:.58rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:background .2s,border-color .2s,transform .2s;}
-  .detail-page-link:hover{background:rgba(232,200,74,.2);border-color:var(--accent);transform:translateX(2px);}
-  .detail-page-link span{font-size:1rem;}
+  .ptit-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:3px 0 10px;}
+  #ptit{margin:0;min-width:0;}
+  .detail-page-link{display:inline-flex;align-items:center;gap:7px;flex-shrink:0;padding:6px 9px;border:1px solid rgba(232,200,74,.42);border-radius:3px;background:rgba(232,200,74,.08);color:var(--accent);font-family:"Space Mono";font-size:.52rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s,transform .2s;}
+  .detail-page-link:hover{background:rgba(232,200,74,.2);border-color:var(--accent);transform:translateY(-1px);}
+  .detail-page-link span{font-size:.85rem;}
 
   /* Connections */
   summary{font-size:.62rem;letter-spacing:.15em;padding:9px 12px;background:rgba(232,200,74,.05);border:1px solid rgba(232,200,74,.18);border-radius:2px;}
@@ -578,10 +580,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <button id="pcl">✕</button>
   <div id="pposter"><img id="pimg" src="" alt=""><div id="pposter-bg"></div></div>
   <div id="pbody">
-    <div id="pey"></div><div id="ptit"></div>
+    <div id="pey"></div><div class="ptit-row"><div id="ptit"></div><a id="pdetail-link" class="detail-page-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Ver ficha <span aria-hidden="true">↗</span></a></div>
     <div id="ptags" class="trow"></div>
     <div id="psinopsis" style="font-size:.82rem;color:rgba(255,255,255,.7);line-height:1.55;margin-bottom:4px;font-style:italic;"></div>
-    <a id="pdetail-link" class="detail-page-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Explorar ficha completa <span aria-hidden="true">↗</span></a>
     <details id="pconns-details">
       <summary>
         <span>Conexiones más fuertes</span>
@@ -2945,7 +2946,7 @@ document.getElementById('search').addEventListener('input',function(){
 const TMDB_KEY='11f2ecdf3fdb510f393527d5e84f6476';
 
 // Páginas editoriales individuales disponibles. Añadir aquí cada ficha cuando se publique.
-const DETAIL_PAGES={MO0004:'/peliculas/blade-runner/'};
+const DETAIL_PAGES={MO0004:'./peliculas/blade-runner/index.html'};
 
 async function openPanel(node){
   // Scroll panel to top on new selection
