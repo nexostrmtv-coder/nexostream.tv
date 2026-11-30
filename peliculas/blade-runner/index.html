@@ -33,7 +33,7 @@
 <style>
 :root{color-scheme:dark;--bg:#03050f;--panel:#0a0e20;--text:#e8e8f0;--muted:#c8cfe0;--gold:#e8c84a;--blue:#4dc9ff;--line:#2a3150}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--text);font:18px/1.65 Arial,sans-serif}header,main,footer{max-width:940px;margin:auto;padding:24px}header{border-bottom:1px solid #24283d}a{color:var(--blue)}a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}.brand{color:var(--gold);font-weight:700;letter-spacing:.12em;text-decoration:none}.breadcrumb{font-size:.9rem;color:var(--muted);margin:0 0 18px}.breadcrumb a{color:var(--muted)}.eyebrow{color:var(--gold);text-transform:uppercase;letter-spacing:.12em;font-size:.8rem;margin-bottom:6px}h1{font-size:clamp(2.2rem,6vw,4rem);line-height:1.08;margin:.2em 0}h2{line-height:1.2;margin:0 0 14px;font-size:clamp(1.4rem,3vw,2rem)}h3{line-height:1.25;margin:0 0 8px;font-size:1.1rem}p{max-width:75ch}.facts{color:var(--muted);margin:0 0 14px;font-size:.95rem}.hero{display:grid;grid-template-columns:180px minmax(0,1fr);gap:28px;align-items:start;margin:24px 0 34px}.poster{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:8px;box-shadow:0 12px 32px #0008}.hero-copy p{margin:12px 0}.panel{border:1px solid var(--line);border-radius:12px;padding:22px;margin:24px 0;background:var(--panel)}.tag-list{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}.tag-list li{border:1px solid #303959;border-radius:999px;padding:5px 11px;font-size:.92rem;line-height:1.4}.connections{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}.connection{border:1px solid var(--line);border-radius:10px;padding:16px;background:#070b19}.connection p{margin:0;color:var(--muted);font-size:.96rem}.connection h3 a{text-decoration:none}.connection h3 a:hover{text-decoration:underline;text-decoration-color:var(--gold)}
-.nexo-map{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:104px 104px;row-gap:28px;column-gap:12px;align-items:stretch;margin:22px 0 18px;isolation:isolate}
+.nexo-map{position:relative;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:104px 104px;row-gap:76px;column-gap:12px;align-items:stretch;margin:22px 0 18px;isolation:isolate}
 .nexo-map__lines{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
 .nexo-map__lines path{fill:none;stroke:#8da7e8;stroke-width:3.5;stroke-linecap:round;stroke-dasharray:6 6;opacity:1;filter:drop-shadow(0 0 5px #4dc9ff66);marker-end:url(#nexo-arrow-end)}
 .nexo-node{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:5px;min-width:0;padding:10px 12px;border:1px solid #405078;border-radius:14px;background:radial-gradient(ellipse at 50% 0%,#263653 0%,transparent 72%),linear-gradient(145deg,#111a32,#090e1e);color:var(--text);text-decoration:none;box-shadow:0 7px 20px #0006,inset 0 1px #ffffff12;transition:border-color .2s ease,transform .2s ease,box-shadow .2s ease}
@@ -69,14 +69,14 @@
 <h2>El mapa de conexiones</h2>
 <p>Blade Runner funciona como punto de partida para explorar tres preguntas sobre la identidad, la conciencia y el futuro de la humanidad.</p>
 <div class="nexo-map" role="group" aria-label="Mapa de conexiones temáticas de Blade Runner">
-<svg class="nexo-map__lines" viewBox="0 0 900 236" preserveAspectRatio="none" aria-hidden="true">
+<svg class="nexo-map__lines" viewBox="0 0 900 284" preserveAspectRatio="none" aria-hidden="true">
 <defs>
-<marker id="nexo-arrow-end" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#4dc9ff"></path></marker>
+<marker id="nexo-arrow-end" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="4" markerHeight="4" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 1 L9 5 L0 9 z" fill="#8da7e8"></path></marker>
 
 </defs>
-<path d="M380 104 C315 109 225 116 150 120"></path>
-<path d="M450 104 L450 120"></path>
-<path d="M520 104 C585 109 675 116 750 120"></path>
+<path d="M450 104 C365 125 260 155 150 176"></path>
+<path d="M450 104 L450 176"></path>
+<path d="M450 104 C535 125 640 155 750 176"></path>
 </svg>
 <div class="nexo-node nexo-node--main" aria-current="page"><strong>Blade Runner</strong><span>Humanidad e inteligencia artificial</span></div>
 <a class="nexo-node nexo-node--alien" href="/peliculas/alien/"><strong>Alien</strong><span>Creación y criatura</span></a>
