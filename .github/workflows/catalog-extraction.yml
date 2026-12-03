@@ -1,0 +1,29 @@
+name: Validate catalog extraction
+
+on:
+  push:
+    branches:
+      - feature/mapa-conexiones-blade-runner
+    - main
+    paths:
+      - 'index.html'
+      - 'data/catalog.json'
+      - 'scripts/extract-catalog.mjs'
+      - '.github/workflows/catalog-extraction.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Regenerate catalog snapshot
+        run: node scripts/extract-catalog.mjs
+      - name: Validate reproducibility
+        run: git diff --exit-code -- data/catalog.json
