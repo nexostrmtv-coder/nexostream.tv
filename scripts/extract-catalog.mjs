@@ -51,5 +51,5 @@ for (const edge of connections) {
 }
 const result = { schemaVersion: 1, source: path.relative(process.cwd(), input), films, connections };
 fs.mkdirSync(path.dirname(output), { recursive: true });
-fs.writeFileSync(output, JSON.stringify(result, null, 2) + '\\n', 'utf8');
+fs.writeFileSync(output, JSON.stringify(result, null, 2) + '\n', 'utf8');
 console.log(`Exportados ${films.length} registros y ${connections.length} conexiones declaradas a ${output}`);
