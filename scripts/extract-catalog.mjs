@@ -49,7 +49,7 @@ for (const film of films) {
 for (const edge of connections) {
   if (!ids.has(edge.a) || !ids.has(edge.b)) throw new Error(`Conexión con ID inexistente: ${edge.a} — ${edge.b}`);
 }
-const result = { schemaVersion: 1, source: path.relative(process.cwd(), input), films, connections };
+const result = { schemaVersion: 1, source: 'index.html (FILMS + FF_EDGES)', films, connections };
 fs.mkdirSync(path.dirname(output), { recursive: true });
 fs.writeFileSync(output, JSON.stringify(result, null, 2) + '\n', 'utf8');
 console.log(`Exportados ${films.length} registros y ${connections.length} conexiones declaradas a ${output}`);
