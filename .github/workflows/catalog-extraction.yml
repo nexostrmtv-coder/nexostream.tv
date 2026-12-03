@@ -1,14 +1,15 @@
-name: Validate catalog extraction
+name: Validate catalog extraction and generate preview
 
 on:
   push:
     branches:
       - feature/mapa-conexiones-blade-runner
-    - main
+      - main
     paths:
       - 'index.html'
       - 'data/catalog.json'
       - 'scripts/extract-catalog.mjs'
+      - 'scripts/generate-catalog-pages.mjs'
       - '.github/workflows/catalog-extraction.yml'
   workflow_dispatch:
 
@@ -16,7 +17,7 @@ permissions:
   contents: read
 
 jobs:
-  validate:
+  validate-and-preview:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -27,3 +28,17 @@ jobs:
         run: node scripts/extract-catalog.mjs
       - name: Validate reproducibility
         run: git diff --exit-code -- data/catalog.json
+      - name: Generate isolated static preview
+        run: node scripts/generate-catalog-pages.mjs data/catalog.json build/generated-catalog
+      - name: Check generated page count
+        run: |
+          expected=$(node -e "const c=require('./data/catalog.json');process.stdout.write(String(c.films.length))")
+          actual=$(find build/generated-catalog -name index.html | wc -l)
+          test "$actual" -eq "$expected"
+          echo "Generated $actual catalog pages"
+      - name: Upload preview artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nexostream-generated-catalog-preview
+          path: build/generated-catalog/
+          retention-days: 7
