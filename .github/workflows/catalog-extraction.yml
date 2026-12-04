@@ -36,7 +36,7 @@ jobs:
       - name: Check generated page count
         run: |
           expected=$(node -e "const c=require('./data/catalog.json');process.stdout.write(String(c.films.length))")
-          actual=$(find build/generated-catalog -name index.html | wc -l)
+          actual=$(find build/generated-catalog/films build/generated-catalog/series -name index.html | wc -l)
           test "$actual" -eq "$expected"
           echo "Generated $actual catalog pages"
       - name: Upload preview artifact
