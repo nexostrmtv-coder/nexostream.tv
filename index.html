@@ -228,6 +228,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   /* Section labels */
   .sec{font-size:.5rem;letter-spacing:.22em;color:rgba(255,255,255,.45);margin:16px 0 6px;padding-bottom:6px;border-bottom:1px solid var(--border2);}
 
+  /* Individual editorial pages */
+  .ptit-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:3px 0 10px;}
+  #ptit{margin:0;min-width:0;}
+  .detail-page-link{display:inline-flex;align-items:center;gap:7px;flex-shrink:0;padding:6px 9px;border:1px solid rgba(232,200,74,.42);border-radius:3px;background:rgba(232,200,74,.08);color:var(--accent);font-family:"Space Mono";font-size:.52rem;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;white-space:nowrap;transition:background .2s,border-color .2s,transform .2s;}
+  .detail-page-link:hover{background:rgba(232,200,74,.2);border-color:var(--accent);transform:translateY(-1px);}
+  .detail-page-link span{font-size:.85rem;}
+
   /* Connections */
   summary{font-size:.62rem;letter-spacing:.15em;padding:9px 12px;background:rgba(232,200,74,.05);border:1px solid rgba(232,200,74,.18);border-radius:2px;}
   summary:hover{background:rgba(232,200,74,.1);}
@@ -411,6 +418,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
   #reveal-hint.hide{ opacity:0 !important; }
   /* Índice CoNeXión label */
   #left-panel > div:nth-child(3){ color:#ffffff !important; font-size:1.15rem !important; }
+
+  /* Desktop: keep the search field below the full NexoStream header */
+  @media (min-width:601px) and (min-height:650px){
+    #left-panel{top:calc(50% + 65px) !important;}
+  }
 </style>
 </head>
 <body>
@@ -568,7 +580,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <button id="pcl">✕</button>
   <div id="pposter"><img id="pimg" src="" alt=""><div id="pposter-bg"></div></div>
   <div id="pbody">
-    <div id="pey"></div><div id="ptit"></div>
+    <div id="pey"></div><div class="ptit-row"><div id="ptit"></div><a id="pdetail-link" class="detail-page-link" href="#" target="_blank" rel="noopener noreferrer" style="display:none;">Ver ficha <span aria-hidden="true">↗</span></a></div>
     <div id="ptags" class="trow"></div>
     <div id="psinopsis" style="font-size:.82rem;color:rgba(255,255,255,.7);line-height:1.55;margin-bottom:4px;font-style:italic;"></div>
     <details id="pconns-details">
@@ -2933,6 +2945,9 @@ document.getElementById('search').addEventListener('input',function(){
 // ── PANEL ──
 const TMDB_KEY='11f2ecdf3fdb510f393527d5e84f6476';
 
+// Páginas editoriales individuales disponibles. Añadir aquí cada ficha cuando se publique.
+const DETAIL_PAGES={MO0004:'./peliculas/blade-runner/index.html'};
+
 async function openPanel(node){
   // Scroll panel to top on new selection
   const pb=document.getElementById('pbody');
@@ -2947,6 +2962,13 @@ async function openPanel(node){
   document.querySelector('#pconns-details summary span:first-child').textContent=isFilm?'Conexiones más fuertes':'Top 10 por valoración IMDB';
   const sinEl=document.getElementById('psinopsis');
   sinEl.textContent=isFilm&&f.sinopsis?f.sinopsis:'';
+  const detailLink=document.getElementById('pdetail-link');
+  const detailUrl=isFilm&&f?DETAIL_PAGES[f.id]:null;
+  if(detailLink){
+    detailLink.style.display=detailUrl?'flex':'none';
+    if(detailUrl) detailLink.href=detailUrl;
+    else detailLink.removeAttribute('href');
+  }
 
   const te=document.getElementById('ptags');te.innerHTML='';
   const addTag=(txt,cls)=>{const t=document.createElement('span');t.className=`tag ${cls}`;t.textContent=txt;te.appendChild(t);};
