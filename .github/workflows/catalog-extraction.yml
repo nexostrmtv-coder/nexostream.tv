@@ -10,6 +10,7 @@ on:
       - 'data/catalog.json'
       - 'scripts/extract-catalog.mjs'
       - 'scripts/generate-catalog-pages.mjs'
+      - 'scripts/validate-generated-catalog.mjs'
       - '.github/workflows/catalog-extraction.yml'
   workflow_dispatch:
 
@@ -30,6 +31,8 @@ jobs:
         run: git diff --exit-code -- data/catalog.json
       - name: Generate isolated static preview
         run: node scripts/generate-catalog-pages.mjs data/catalog.json build/generated-catalog
+      - name: Validate HTML, SEO metadata, JSON-LD and local links
+        run: node scripts/validate-generated-catalog.mjs build/generated-catalog
       - name: Check generated page count
         run: |
           expected=$(node -e "const c=require('./data/catalog.json');process.stdout.write(String(c.films.length))")
